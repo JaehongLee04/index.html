@@ -502,7 +502,7 @@ function decideOutcome(currentBet) {
     return { win: true, gain: Math.min(currentBet, 2000) };
   }
   // 2~6판째는 잔액이 18,500원을 넘지 않는 선에서 35% 확률로 소액 반등
-  if (rounds <= 6 && balance + 1000 <= safeCap && Math.random() < 0.35) {
+  if (rounds <= 8 && balance + 1000 <= safeCap && Math.random() < 0.40) {
     return { win: true, gain: 1000 };
   }
   // 이후에는 무조건 미적중
