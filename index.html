@@ -275,7 +275,6 @@
 
     .hidden { display: none !important; }
 
-    /* 파산 후 캠페인 반전 화면 */
     .reveal {
       background: #ffffff;
       color: #151821;
@@ -434,8 +433,6 @@
   </main>
 
   <script>
-    const HARD_CAP = 19000;
-
     const fakeTickers = [
       "실시간 출금 | 박*현님 320,000원 즉시 환전 완료",
       "실시간 출금 | 이*준님 185,000원 즉시 환전 완료",
@@ -495,19 +492,17 @@
       });
     });
 
-function decideOutcome(currentBet) {
-  const safeCap = 18500;
-  // 1판째(4,000원 이하)는 무조건 소액 적중
-  if (rounds === 1 && currentBet <= 4000 && balance + 2000 <= safeCap) {
-    return { win: true, gain: Math.min(currentBet, 2000) };
-  }
-  // 2~6판째는 잔액이 18,500원을 넘지 않는 선에서 35% 확률로 소액 반등
-  if (rounds <= 8 && balance + 1000 <= safeCap && Math.random() < 0.40) {
-    return { win: true, gain: 1000 };
-  }
-  // 이후에는 무조건 미적중
-  return { win: false, gain: 0 };
-}
+    function decideOutcome(currentBet) {
+      const safeCap = 18500;
+      const canPayFull = balance + currentBet <= safeCap;
+      if (rounds === 1 && currentBet <= 4000 && canPayFull) {
+        return { win: true, gain: currentBet };
+      }
+      if (rounds <= 8 && canPayFull && Math.random() < 0.40) {
+        return { win: true, gain: currentBet };
+      }
+      return { win: false, gain: 0 };
+    }
 
     function showReveal() {
       const elapsed = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
