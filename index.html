@@ -495,16 +495,19 @@
       });
     });
 
-    function decideOutcome(currentBet) {
-      const canWinAmount = balance + currentBet <= HARD_CAP;
-      if (rounds === 1 && canWinAmount && currentBet <= 4000) {
-        return { win: true, gain: Math.min(currentBet, 2000) };
-      }
-      if (rounds === 2 && canWinAmount && Math.random() < 0.45) {
-        return { win: true, gain: 1000 };
-      }
-      return { win: false, gain: 0 };
-    }
+function decideOutcome(currentBet) {
+  const safeCap = 18500;
+  // 1판째(4,000원 이하)는 무조건 소액 적중
+  if (rounds === 1 && currentBet <= 4000 && balance + 2000 <= safeCap) {
+    return { win: true, gain: Math.min(currentBet, 2000) };
+  }
+  // 2~6판째는 잔액이 18,500원을 넘지 않는 선에서 35% 확률로 소액 반등
+  if (rounds <= 6 && balance + 1000 <= safeCap && Math.random() < 0.35) {
+    return { win: true, gain: 1000 };
+  }
+  // 이후에는 무조건 미적중
+  return { win: false, gain: 0 };
+}
 
     function showReveal() {
       const elapsed = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
