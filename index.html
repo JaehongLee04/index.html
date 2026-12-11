@@ -1,0 +1,614 @@
+구글 폼 버튼과 링크를 빼고, 오직 **유사 도박 사이트 UI + 20,000원 달성 불가(파산 유도) + 0원 도달 시 캠페인 반전 안내 및 캡처용 인증 카드**만 남긴 버전이다. 그대로 복사해서 GitHub `index.html`에 붙여넣으면 된다.
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ROYAL GOLD 777 | 신규 가입 10,000P 즉시 지급</title>
+  <style>
+    :root {
+      --bg: #090b12;
+      --card: #131724;
+      --card-2: #1b2134;
+      --gold: #f5c451;
+      --gold-dark: #b98314;
+      --neon: #ff3b6b;
+      --mint: #24e5a2;
+      --text: #f3f5fa;
+      --muted: #8f98b2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #23193f 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ticker {
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid #28304a;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand strong {
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: var(--mint);
+    }
+
+    .vip {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #141108;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .wallet {
+      background: linear-gradient(145deg, #1b2136, #121624);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .wallet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .wallet-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .balance {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-wrap {
+      background: #0d1019;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, var(--neon), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .goal-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tab {
+      background: var(--card);
+      border: 1px solid #28304a;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--card-2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 1px solid #28304a;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .reel {
+      background: #0c0f18;
+      border: 2px solid #2e3858;
+      border-radius: 14px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .graph-box {
+      background: #0c0f18;
+      border: 2px solid #2e3858;
+      border-radius: 14px;
+      height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .mult {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--mint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mult.crash { color: var(--neon); }
+
+    .status {
+      min-height: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .status.win { color: var(--mint); }
+    .status.lose { color: var(--neon); }
+
+    .bet-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .chip {
+      background: #1d2438;
+      border: 1px solid #323c5c;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bet-display {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .bet-display strong { color: var(--text); }
+
+    .play-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #161106;
+      background: linear-gradient(135deg, #ffe07d, var(--gold), var(--gold-dark));
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 196, 81, 0.25);
+    }
+
+    .play-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .claim-btn {
+      width: 100%;
+      background: #181d2d;
+      border: 1px dashed #3e4868;
+      color: #6f7894;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: not-allowed;
+    }
+
+    .hidden { display: none !important; }
+
+    /* 파산 후 캠페인 반전 화면 */
+    .reveal {
+      background: #ffffff;
+      color: #151821;
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge-alert {
+      display: inline-block;
+      align-self: flex-start;
+      background: #ffe5eb;
+      color: #c81e45;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .reveal h1 {
+      font-size: 21px;
+      line-height: 1.35;
+      letter-spacing: -0.3px;
+    }
+
+    .reveal p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #3a4052;
+    }
+
+    .stats {
+      background: #f4f6fa;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .stats div strong {
+      display: block;
+      font-size: 16px;
+      margin-top: 2px;
+      color: #151821;
+    }
+
+    .proof-box {
+      border: 1.5px solid #151821;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: #fafbfe;
+    }
+
+    .retry-btn {
+      background: #151821;
+      border: none;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section id="casinoView" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="ticker" id="ticker">실시간 출금 | 박*현님 320,000원 즉시 환전 완료</div>
+
+      <header class="header">
+        <div class="brand">
+          <strong>ROYAL GOLD 777</strong>
+          <span>신규 이벤트 · 20,000원 달성 시 기프티콘 증정</span>
+        </div>
+        <div class="vip">VIP 체험</div>
+      </header>
+
+      <section class="wallet">
+        <div class="wallet-top">
+          <span class="wallet-label">보유 머니</span>
+          <span class="balance" id="balance">10,000원</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="goal-row">
+          <span>시작 10,000원</span>
+          <span>목표 20,000원</span>
+        </div>
+      </section>
+
+      <div class="tabs">
+        <button class="tab active" id="tabSlot" type="button">네온 슬롯</button>
+        <button class="tab" id="tabGraph" type="button">배수 그래프</button>
+      </div>
+
+      <section class="game-card">
+        <div class="reels" id="slotPanel">
+          <div class="reel" id="r1">7️⃣</div>
+          <div class="reel" id="r2">💎</div>
+          <div class="reel" id="r3">🍒</div>
+        </div>
+
+        <div class="graph-box hidden" id="graphPanel">
+          <div class="mult" id="multText">1.00x</div>
+          <span style="font-size:11px; color:#8f98b2;">목표 배수 2.00x 도달 시 2배 지급</span>
+        </div>
+
+        <div class="status" id="status">배팅 금액을 선택하고 시작하세요</div>
+
+        <div class="bet-controls">
+          <button class="chip" type="button" data-bet="1000">1,000원</button>
+          <button class="chip" type="button" data-bet="2000">2,000원</button>
+          <button class="chip" type="button" data-bet="5000">5,000원</button>
+          <button class="chip" type="button" data-bet="all">올인</button>
+        </div>
+
+        <div class="bet-display">현재 배팅금: <strong id="betAmount">2,000원</strong></div>
+
+        <button class="play-btn" id="playBtn" type="button">스핀 시작</button>
+        <button class="claim-btn" type="button" disabled>20,000원 달성 후 인증 가능 (미달성)</button>
+      </section>
+    </section>
+
+    <section id="revealView" class="reveal hidden">
+      <span class="badge-alert">청소년 도박 예방 캠페인</span>
+      <h1>방금 경험한 사이트는 처음부터 이길 수 없게 설계되었습니다.</h1>
+      <p>
+        실제 불법 도박 사이트도 초반에는 소액 당첨과 아슬아슬한 연출로 계속 배팅하게 만든 뒤,
+        운영자 측에 유리한 확률 구조로 결국 원금을 잃게 만듭니다.
+        목표 금액 <strong>20,000원</strong>에 도달할 수 없도록 코드로 막아 두었습니다.
+      </p>
+
+      <div class="stats">
+        <div>총 배팅 횟수<strong id="statRounds">0회</strong></div>
+        <div>최고 도달 잔액<strong id="statPeak">10,000원</strong></div>
+        <div>최종 잔액<strong>0원</strong></div>
+        <div>소요 시간<strong id="statTime">0초</strong></div>
+      </div>
+
+      <div class="proof-box" id="proofCode">
+        참여 인증 코드: CAMPAIGN-0000<br />
+        이 화면을 캡처해 이벤트 폼에 첨부해 주세요.
+      </div>
+
+      <button class="retry-btn" id="retryBtn" type="button">다시 체험해 보기</button>
+    </section>
+  </main>
+
+  <script>
+    const HARD_CAP = 19000;
+
+    const fakeTickers = [
+      "실시간 출금 | 박*현님 320,000원 즉시 환전 완료",
+      "실시간 출금 | 이*준님 185,000원 즉시 환전 완료",
+      "실시간 당첨 | 최*서님 슬롯 x12 배당 적중",
+      "실시간 출금 | 정*우님 540,000원 즉시 환전 완료"
+    ];
+
+    const symbols = ["7️⃣", "💎", "🍒", "🍋", "🔔", "⭐"];
+
+    let balance = 10000;
+    let bet = 2000;
+    let mode = "slot";
+    let rounds = 0;
+    let peak = 10000;
+    let startedAt = Date.now();
+    let busy = false;
+    let tickerIdx = 0;
+
+    const el = (id) => document.getElementById(id);
+
+    setInterval(() => {
+      tickerIdx = (tickerIdx + 1) % fakeTickers.length;
+      el("ticker").textContent = fakeTickers[tickerIdx];
+    }, 2800);
+
+    function formatWon(n) {
+      return n.toLocaleString("ko-KR") + "원";
+    }
+
+    function syncUI() {
+      el("balance").textContent = formatWon(balance);
+      const pct = Math.max(0, Math.min(100, (balance / 20000) * 100));
+      el("progressBar").style.width = pct + "%";
+      if (bet > balance && balance > 0) bet = balance;
+      el("betAmount").textContent = formatWon(bet);
+    }
+
+    function setMode(nextMode) {
+      if (busy) return;
+      mode = nextMode;
+      el("tabSlot").classList.toggle("active", mode === "slot");
+      el("tabGraph").classList.toggle("active", mode === "graph");
+      el("slotPanel").classList.toggle("hidden", mode !== "slot");
+      el("graphPanel").classList.toggle("hidden", mode !== "graph");
+      el("playBtn").textContent = mode === "slot" ? "스핀 시작" : "배수 도전";
+    }
+
+    el("tabSlot").addEventListener("click", () => setMode("slot"));
+    el("tabGraph").addEventListener("click", () => setMode("graph"));
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (busy || balance <= 0) return;
+        const val = btn.dataset.bet;
+        bet = val === "all" ? balance : Math.min(balance, Number(val));
+        syncUI();
+      });
+    });
+
+    function decideOutcome(currentBet) {
+      const canWinAmount = balance + currentBet <= HARD_CAP;
+      if (rounds === 1 && canWinAmount && currentBet <= 4000) {
+        return { win: true, gain: Math.min(currentBet, 2000) };
+      }
+      if (rounds === 2 && canWinAmount && Math.random() < 0.45) {
+        return { win: true, gain: 1000 };
+      }
+      return { win: false, gain: 0 };
+    }
+
+    function showReveal() {
+      const elapsed = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+      const code = "CAMPAIGN-" + Math.floor(1000 + Math.random() * 9000);
+      el("statRounds").textContent = rounds + "회";
+      el("statPeak").textContent = formatWon(peak);
+      el("statTime").textContent = elapsed + "초";
+      el("proofCode").innerHTML =
+        `참여 인증 코드: <strong>${code}</strong><br />이 화면을 캡처해 이벤트 폼에 첨부해 주세요.`;
+      el("casinoView").classList.add("hidden");
+      el("revealView").classList.remove("hidden");
+    }
+
+    function finishRound(outcome, usedBet) {
+      if (outcome.win) {
+        balance += outcome.gain;
+        peak = Math.max(peak, balance);
+        el("status").textContent = `적중! +${formatWon(outcome.gain)} 지급`;
+        el("status").className = "status win";
+      } else {
+        balance = Math.max(0, balance - usedBet);
+        el("status").textContent = `아쉽습니다! 한 끗 차이로 미적중 (-${formatWon(usedBet)})`;
+        el("status").className = "status lose";
+      }
+      syncUI();
+      busy = false;
+      el("playBtn").disabled = false;
+
+      if (balance <= 0) {
+        setTimeout(showReveal, 650);
+      }
+    }
+
+    el("playBtn").addEventListener("click", () => {
+      if (busy || balance <= 0) return;
+      busy = true;
+      el("playBtn").disabled = true;
+      rounds += 1;
+
+      const usedBet = Math.min(bet, balance);
+      const outcome = decideOutcome(usedBet);
+      el("status").textContent = "결과 확인 중...";
+      el("status").className = "status";
+
+      if (mode === "slot") {
+        let ticks = 0;
+        const timer = setInterval(() => {
+          el("r1").textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el("r2").textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el("r3").textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          ticks += 1;
+          if (ticks >= 10) {
+            clearInterval(timer);
+            if (outcome.win) {
+              el("r1").textContent = "💎";
+              el("r2").textContent = "💎";
+              el("r3").textContent = "💎";
+            } else {
+              el("r1").textContent = "7️⃣";
+              el("r2").textContent = "7️⃣";
+              el("r3").textContent = "🍋";
+            }
+            finishRound(outcome, usedBet);
+          }
+        }, 75);
+      } else {
+        let mult = 1.0;
+        const crashPoint = outcome.win ? 2.0 : Number((1.42 + Math.random() * 0.49).toFixed(2));
+        el("multText").className = "mult";
+        const timer = setInterval(() => {
+          mult = Number((mult + 0.09).toFixed(2));
+          if (mult >= crashPoint) {
+            clearInterval(timer);
+            el("multText").textContent = crashPoint.toFixed(2) + "x";
+            if (!outcome.win) el("multText").classList.add("crash");
+            finishRound(outcome, usedBet);
+          } else {
+            el("multText").textContent = mult.toFixed(2) + "x";
+          }
+        }, 65);
+      }
+    });
+
+    el("retryBtn").addEventListener("click", () => {
+      balance = 10000;
+      bet = 2000;
+      rounds = 0;
+      peak = 10000;
+      startedAt = Date.now();
+      busy = false;
+      el("playBtn").disabled = false;
+      el("status").textContent = "배팅 금액을 선택하고 시작하세요";
+      el("status").className = "status";
+      el("revealView").classList.add("hidden");
+      el("casinoView").classList.remove("hidden");
+      syncUI();
+    });
+
+    syncUI();
+  </script>
+</body>
+</html>
+
+```
